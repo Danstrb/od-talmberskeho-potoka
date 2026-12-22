@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt :: Od Talmberského potoka</title>
+<meta name="description" content="Máte vícero otázek? Napište nám.">
+<meta property="og:title" content="Kontakt :: Od Talmberského potoka">
+<meta property="og:description" content="Máte vícero otázek? Napište nám.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/pt-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/pt-serif-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<!-- ===== Horní lišta s kontaktem ===== -->
+<div class="topbar">
+<a href="mailto:xxxhop@seznam.cz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M3 6l9 7 9-7"/></svg>xxxhop@seznam.cz</a>
+<a href="tel:+420721731763"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>+420721731763</a>
+</div>
+
+<!-- ===== Hlavička ===== -->
+<header class="header">
+<a class="logo" href="../">
+<img class="logo-tlapka" src="../img/tlapka.svg" width="70" height="80" alt="">
+<span class="logo-nazev">Od Talmberského potoka</span>
+<span class="logo-slogan">chovná stanice již od *1989</span>
+</a>
+<nav class="menu" aria-label="Hlavní menu">
+<button class="menu-tlacitko" type="button" aria-expanded="false"><span></span>Menu</button>
+<ul>
+<li><a href="../">Úvod</a></li>
+<li><a href="../o-nas/">O nás</a></li>
+<li><a href="../stenata/">Štěňata</a></li>
+<li><a href="../fotogalerie/">Fotogalerie</a></li>
+<li><a href="../tym/">Tým</a></li>
+<li><a href="../kontakt/" aria-current="page">Kontakt</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<section class="sekce">
+<div class="obsah">
+<h1 class="nadpis-kontakt">Kontakt</h1>
+<div class="kontakty">
+<div>
+<h3><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="1"/><path d="M5 12l19 15 19-15M5 37l14-13M43 37L29 24"/></svg>E-mail</h3>
+<p>Máte vícero otázek? Napište nám.</p>
+<p><strong><a href="mailto:xxxhop@seznam.cz">xxxhop@seznam.cz</a></strong></p>
+</div>
+<div>
+<h3><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="4" width="18" height="40" rx="2.5"/><path d="M21 8h6"/><circle cx="24" cy="39" r="1.6"/></svg>Telefon</h3>
+<p>Raději telefonujete?</p>
+<p><strong><a href="tel:+420721731763">+420 721 731 763</a></strong></p>
+<p><strong><a href="tel:+420722723177">+420 722 723 177</a></strong></p>
+</div>
+<div>
+<h3><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M43 6L6 21l17 4 4 17z"/></svg>Adresa</h3>
+<p><strong>Praha-východ, Kostelec n. Č. l.</strong></p>
+</div>
+</div>
+<hr class="cara">
+<div class="kontakt-dolni">
+<div class="mapa"><iframe title="Mapa – Kostelec nad Černými lesy" src="https://maps.google.com/maps?q=Kostelec%20nad%20%C4%8Cern%C3%BDmi%20lesy&amp;z=12&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<div>
+<h2>Zeptat se na dotaz ohledně chovu psů</h2>
+<p>Pokud se chcete na cokoliv doptat, dát nám komentář nebo se přijít jen tak podívat, dveře jsou u nás otevřeny. Můžete nás najít v Středočeském kraji, v blízkosti Talmberského potoka.</p>
+<!-- Zprávy z formuláře se ukládají do Google Formuláře „Dotaz – Od Talmberského potoka“ (účet od.talmberskeho.potoka@gmail.com) -->
+<form class="formular" action="https://docs.google.com/forms/d/1i3G7qE9yhYX3UMuxnSoYJSa_6xSEwWNiNRd3varQBok/formResponse" method="post">
+<div class="pole"><input id="f-jmeno" type="text" maxlength="150" required autocomplete="name" placeholder=" " data-entry="entry.4353509"><label for="f-jmeno">Jméno a příjmení *</label></div>
+<div class="pole"><input id="f-email" type="email" maxlength="255" required autocomplete="email" placeholder=" " data-entry="entry.1357708617"><label for="f-email">E-mail *</label></div>
+<div class="pole"><textarea id="f-zprava" rows="1" required placeholder=" " data-entry="entry.1137383928"></textarea><label for="f-zprava">Zpráva *</label></div>
+<div class="sr-only" aria-hidden="true"><label for="f-web">Nevyplňujte</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+<button class="btn btn-odeslat" type="submit">Odeslat</button>
+<p class="formular-zprava" role="status" aria-live="polite"></p>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- ===== Patička ===== -->
+<footer class="paticka">
+<span>© Od Talmberského potoka – chovná stanice labradorských retrívrů</span>
+<span><a href="mailto:xxxhop@seznam.cz">xxxhop@seznam.cz</a> · <a href="tel:+420721731763">+420 721 731 763</a></span>
+</footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Písma v této složce:
+- PT Serif (ParaType) – SIL Open Font License 1.1
+- Open Sans (Ascender / Google) – SIL Open Font License 1.1
+Licence povoluje volné použití i šíření s webem: https://openfontlicense.org

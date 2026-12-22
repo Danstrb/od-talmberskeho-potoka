@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Od Talmberského potoka – vzhled webu
+   Barvy a písma jsou převzaté z původního webu (Webnode, 2026).
+   ========================================================================== */
+
+/* ---------- Písma (uložená přímo na webu, nic se nestahuje od Googlu) ---------- */
+@font-face{font-family:"PT Serif";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/pt-serif-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"PT Serif";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/pt-serif-400-latin-ext.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"PT Serif";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/pt-serif-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"PT Serif";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/pt-serif-700-latin-ext.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"PT Serif";font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/pt-serif-400i-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"PT Serif";font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/pt-serif-400i-latin-ext.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Open Sans";font-weight:300 800;font-style:normal;font-display:swap;src:url(../fonts/open-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Open Sans";font-weight:300 800;font-style:normal;font-display:swap;src:url(../fonts/open-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ---------- Barvy a rozměry ---------- */
+:root{
+  --hneda:#6d4c41;        /* nadpisy, tlačítka, aktivní menu */
+  --text:#4e586e;         /* běžný text */
+  --tmava:#373f51;        /* název stanice v hlavičce, tlačítko Odeslat */
+  --seda:#707786;         /* menu, popisky */
+  --linka:#d4d4d4;        /* tenké čáry a rámečky */
+  --bila-text:rgba(255,255,255,.9);
+  --serif:"PT Serif","Noto Serif",Georgia,serif;
+  --sans:"Open Sans",Arial,sans-serif;
+  --sirka:1200px;         /* šířka obsahu */
+  --uzka:933px;           /* šířka samostatného textu */
+  --stin:0 8px 25px rgba(0,0,0,.1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--text);font:400 18px/1.6 var(--serif);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+strong,b{font-weight:700}
+h1,h2,h3{color:var(--hneda);margin:0;font-weight:400}
+h1{font-size:48px;line-height:1.3;font-weight:700;letter-spacing:.01em;margin-bottom:24px}
+h2{font-size:22px;line-height:1.35;margin-bottom:24px}
+h3{font-size:20px;line-height:1.5;margin-bottom:10px}
+p{margin:0 0 14px}
+.center{text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- Horní lišta s kontaktem ---------- */
+.topbar{height:40px;background:#fff url(../img/vzor.svg) repeat;background-size:150px;border-bottom:1px solid #ececec;display:flex;justify-content:flex-end;align-items:center;gap:30px;padding:0 40px;font:500 13px/1 var(--sans)}
+.topbar a{color:var(--hneda);text-decoration:underline;text-decoration-color:rgba(109,76,65,.35);text-underline-offset:3px;display:inline-flex;align-items:center;gap:9px}
+.topbar a:hover{text-decoration-color:currentColor}
+.topbar svg{width:12px;height:12px;stroke:var(--seda);fill:none;stroke-width:1.6;flex:none}
+
+/* ---------- Hlavička: tlapka, název, menu ---------- */
+.header{text-align:center;padding:60px 20px 0;height:342px}
+.logo{display:inline-block;text-decoration:none;color:var(--tmava)}
+.logo-tlapka{width:70px;height:80px;margin:0 auto 10px}
+.logo-nazev{display:inline-block;border-top:2px solid var(--tmava);border-bottom:2px solid var(--tmava);padding:3px 9px;font:700 40px/58px var(--serif);white-space:nowrap}
+.logo-slogan{display:block;font:400 15.2px/24px var(--sans);color:var(--tmava);margin-top:5px}
+.menu{margin-top:35px}
+.menu ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 32px}
+.menu a{display:block;font:700 16px/50px var(--serif);letter-spacing:.8px;color:var(--seda);text-decoration:none;transition:color .2s}
+.menu a:hover,.menu a[aria-current=page]{color:var(--hneda)}
+.menu-tlacitko{display:none}
+
+/* ---------- Sekce a rozvržení ---------- */
+.sekce{position:relative;padding:96px 0 82px}
+main > .sekce:first-child{padding-top:52px}
+.obsah{max-width:calc(var(--sirka) + 40px);margin:0 auto;padding:0 20px;position:relative}
+.uzke{max-width:var(--uzka);margin-left:auto;margin-right:auto}
+.sloupce{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.sloupce > *{min-width:0}
+.vlevo{text-align:left}
+
+/* Sekce s fotkou v pozadí (ztmavená, bílý text) */
+.sekce-foto{color:var(--bila-text);background:#272727;overflow:hidden}
+.sekce-foto > .pozadi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.sekce-foto::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:1}
+.sekce-foto > .obsah{z-index:2}
+.sekce-foto h1,.sekce-foto h2,.sekce-foto h3{color:#fff}
+/* Varianta: bílý box přes fotku */
+.sekce-box{padding:43px 80px}
+.sekce-box::before{display:none}
+.box{position:relative;z-index:2;background:#fff;color:var(--text);box-shadow:var(--stin);padding:85px 20px}
+.box .obsah{padding:0 20px}
+
+/* ---------- Tlačítka ---------- */
+.btn{display:inline-block;min-width:256px;padding:14px 32px;border:1px solid var(--hneda);border-radius:5px;background:var(--hneda);color:#fff;box-shadow:var(--stin);font:400 21px/33.6px var(--serif);text-align:center;text-decoration:none;transition:opacity .2s}
+.btn:hover{opacity:.88}
+.btn-bile{background:#fff;border-color:#fff;color:var(--tmava);min-width:224px}
+.odkaz-sipka{display:inline-block;font:400 21px/33.6px var(--serif);color:var(--hneda);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.odkaz-sipka::after{content:"\2192";display:inline-block;margin-left:12px;text-decoration:none;font-family:var(--sans);font-size:17px;transition:transform .2s}
+.odkaz-sipka:hover::after{transform:translateX(4px)}
+.blok-tlacitko{margin:48px 0}
+
+/* ---------- Obrázky ---------- */
+.foto{border-radius:6px;width:100%}
+.foto-popis{font-style:italic;font-size:15.2px;line-height:1.3;color:var(--seda);text-align:center;padding-top:10px;margin:0}
+
+/* ---------- Galerie ---------- */
+.gal{--mezera:20px;margin:24px 0}
+.gal a{display:block;position:relative;overflow:hidden;border-radius:6px;background:#f2f0ee;cursor:zoom-in}
+.gal img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.gal a:hover img{opacity:.85}
+/* čtvercová mřížka */
+.gal-mrizka{display:grid;grid-template-columns:repeat(var(--sloupce,5),1fr);gap:var(--mezera)}
+.gal-mrizka a{aspect-ratio:1/1}
+/* sloupce s fotkami v původním poměru */
+.gal-sloupce{columns:var(--sloupce,4);column-gap:var(--mezera)}
+.gal-sloupce a{break-inside:avoid;margin-bottom:var(--mezera)}
+.gal-sloupce img{height:auto}
+.gal-sloupce-js{columns:auto;display:grid;grid-template-columns:repeat(var(--sloupce,4),1fr);gap:var(--mezera);align-items:start}
+.gal-sloupce-js > div{display:flex;flex-direction:column;gap:var(--mezera)}
+.gal-sloupce-js a{margin:0}
+/* řádky stejné výšky */
+.gal-radky{display:flex;flex-wrap:wrap;gap:var(--mezera);--vyska:260px}
+.gal-radky::after{content:"";flex-grow:1000000000}
+.gal-radky a{flex-grow:calc(var(--w) * 100000 / var(--h));flex-basis:calc(var(--vyska) * var(--w) / var(--h));height:var(--vyska)}
+
+/* ---------- Zvětšení fotky (lightbox) ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(20,20,20,.94);display:none;align-items:center;justify-content:center;touch-action:pan-y}
+.lb.otevreno{display:flex}
+.lb img{max-width:calc(100vw - 140px);max-height:calc(100vh - 100px);width:auto;height:auto;object-fit:contain;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.4);user-select:none}
+.lb button{position:absolute;background:none;border:0;color:#fff;cursor:pointer;padding:16px;opacity:.75;font:400 40px/1 var(--sans)}
+.lb button:hover{opacity:1}
+.lb-zavrit{top:10px;right:14px}
+.lb-pred{left:10px;top:50%;transform:translateY(-50%)}
+.lb-dalsi{right:10px;top:50%;transform:translateY(-50%)}
+.lb-pocet{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font:400 14px/1 var(--sans)}
+
+/* ---------- Úvod ---------- */
+.dekujeme{padding-top:21px}
+.dekujeme h1{font-size:38.4px;line-height:1.3;letter-spacing:.01em;text-align:center;margin-bottom:24px}
+.dekujeme h2{font-size:22px;line-height:1.35;font-weight:700;text-align:center;margin-bottom:16px}
+.pes-text{font-weight:700}
+.pes-text p{margin-bottom:12px}
+.pes-text p:first-child{margin-bottom:29px}
+.box .pes-text p{margin-bottom:14px}
+.pes-text .odkaz-webu{display:block;text-align:center;margin-top:30px}
+.sekce-otec{padding:110px 0 115px}
+.sekce-otec .sloupce{grid-template-columns:47.184% 42.973%;gap:0 9.843%}
+.sekce-kontakt{padding:115px 0 113px;text-align:center}
+
+/* ---------- O nás ---------- */
+.cara{border:0;border-top:1px solid var(--linka);margin:48px 0}
+.otazky{max-width:756px;margin:0 auto}
+.otazka{border:1px solid var(--linka);border-radius:8px;margin-bottom:10px;padding:12px 16px 12px 20px}
+.otazka summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--hneda);font:400 25px/32.5px var(--serif);padding:5px 0}
+.otazka summary::-webkit-details-marker{display:none}
+.otazka summary::after{content:"+";flex:none;width:24px;text-align:center;font:300 28px/1 var(--sans);color:var(--seda)}
+.otazka[open] summary::after{content:"\2212"}
+.otazka .odpoved{font-size:17.2px;line-height:1.6;padding:12px 0 8px}
+.otazka .odpoved p{margin-bottom:14px}
+.sekce-klub{padding:115px 0}
+.sekce-klub .sloupce{grid-template-columns:20.157% 39.813% 40.03%;gap:0;align-items:center}
+.klub-logo{width:194px;border-radius:6px}
+.klub-text{font-size:19.8px;font-weight:700;color:var(--bila-text);margin:0 0 0 12px}
+.klub-tlacitko{text-align:right}
+
+/* ---------- Tým ---------- */
+.nadpis-tym{margin:40px 0 102px}
+.tym{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:48px;text-align:center}
+.tym img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px;margin-bottom:22px}
+.tym p{font-size:17.2px;line-height:1.6;margin:0 0 6px}
+.tym .jmeno{font:700 25px/1.3 var(--serif);color:var(--hneda)}
+
+/* ---------- Kontakt ---------- */
+.nadpis-kontakt{margin-top:50px}
+.kontakty{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:100px 0 20px}
+.kontakty h3{display:flex;align-items:center;gap:22px;font:700 25px/32.5px var(--serif);margin-bottom:18px}
+.kontakty h3 svg{width:42px;height:42px;stroke:var(--tmava);fill:none;stroke-width:1.1;flex:none}
+.kontakty p{font-size:17.2px;line-height:1.6;margin-bottom:24px}
+.kontakty a{text-decoration:none}
+.kontakty a:hover{text-decoration:underline}
+.kontakt-dolni{margin-top:110px;display:grid;grid-template-columns:49.516% 45.484%;gap:5%;align-items:start}
+.mapa{position:relative;padding-bottom:108.87%;border-radius:6px;overflow:hidden;background:#eee}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.formular{max-width:87.268%;margin-top:30px}
+/* pole s popiskem uvnitř (popisek se po kliknutí posune nahoru) */
+.pole{position:relative;margin-bottom:16px;padding-top:18px}
+.pole label{position:absolute;left:0;top:24px;font-size:17.2px;line-height:23px;color:var(--seda);pointer-events:none;transition:top .2s,font-size .2s}
+.pole input,.pole textarea{display:block;width:100%;font:400 17.2px/1.5 var(--serif);color:var(--text);background:transparent;border:0;border-bottom:1px solid #bfc3cb;border-radius:0;padding:4px 0 6px;transition:border-color .2s}
+.pole textarea{min-height:36px;height:36px;resize:vertical;overflow:hidden}
+.pole input:focus,.pole textarea:focus{outline:none;border-bottom-color:var(--hneda)}
+.pole input:focus + label,.pole textarea:focus + label,.pole input:not(:placeholder-shown) + label,.pole textarea:not(:placeholder-shown) + label{top:0;font-size:13px}
+.btn-odeslat{min-width:0;padding:9px 24px;background:var(--tmava);border-color:var(--tmava);cursor:pointer}
+.formular-zprava{margin-top:16px;font-size:17.2px}
+.formular-zprava.ok{color:#2e6b3a}
+.formular-zprava.chyba{color:#a3342b}
+
+/* ---------- Štěňata ---------- */
+.vrh{margin-bottom:22px}
+.vrh h3{margin-bottom:4px}
+.seznam{margin:0 0 14px;padding-left:1.2em}
+.seznam li{margin-bottom:6px}
+
+/* ---------- Patička ---------- */
+.paticka{max-width:var(--sirka);margin:0 auto;border-top:1px solid #e8e8e8;padding:30px 0;font-size:14px;line-height:22.4px;color:var(--seda);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.paticka a{color:var(--seda)}
+
+/* ==========================================================================
+   Menší obrazovky
+   ========================================================================== */
+@media (max-width:1100px){
+  .sekce-box{padding:30px 20px}
+  .box{padding:60px 10px}
+  .paticka{margin:0 20px}
+}
+@media (max-width:900px){
+  .gal-mrizka{--sloupce:3!important}
+  .gal-sloupce{--sloupce:3!important}
+  .tym{grid-template-columns:repeat(2,1fr)}
+  .kontakty{grid-template-columns:1fr}
+}
+@media (max-width:767px){
+  body{font-size:17px}
+  h1{font-size:34px}
+  .topbar{justify-content:center;gap:20px;padding:0 12px}
+  .header{height:auto;padding:28px 16px 18px}
+  .logo-tlapka{width:46px;height:53px;margin-bottom:10px}
+  .logo-nazev{font-size:26px;line-height:40px;white-space:normal}
+  .menu{margin-top:12px}
+  .menu-tlacitko{display:inline-flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;font:700 16px/44px var(--serif);letter-spacing:.8px;color:var(--tmava)}
+  .menu-tlacitko span,.menu-tlacitko span::before,.menu-tlacitko span::after{display:block;width:20px;height:2px;background:currentColor;position:relative}
+  .menu-tlacitko span::before,.menu-tlacitko span::after{content:"";position:absolute;left:0}
+  .menu-tlacitko span::before{top:-6px}.menu-tlacitko span::after{top:6px}
+  .menu ul{display:none;flex-direction:column;gap:0;border-top:1px solid var(--linka);margin-top:8px}
+  .menu.otevreno ul{display:flex}
+  .menu ul a{line-height:46px;border-bottom:1px solid #eee}
+  .sekce{padding:36px 0}
+  main > .sekce:first-child{padding-top:24px}
+  .nadpis-tym{margin:10px 0 30px}
+  .nadpis-kontakt{margin-top:10px}
+  .kontakty{margin:30px 0 10px;gap:10px}
+  .kontakt-dolni{margin-top:40px}
+  .dekujeme{padding-top:0}
+  .dekujeme h1{font-size:32px}
+  .dekujeme h2{font-size:19px}
+  .sloupce[style]{margin-top:16px!important}
+  .sloupce,.sekce-otec .sloupce,.sekce-klub .sloupce,.kontakt-dolni{grid-template-columns:1fr;gap:28px}
+  .sekce-otec{padding:60px 0}
+  .klub-text{margin:0}
+  .klub-tlacitko{text-align:left}
+  .gal-mrizka{--sloupce:2!important;--mezera:10px}
+  .gal-sloupce{--sloupce:2!important;--mezera:10px}
+  .gal-radky{--vyska:140px;--mezera:10px}
+  .tym{gap:24px}
+  .otazka summary{font-size:20px;line-height:1.4}
+  .formular{max-width:none}
+  .btn{min-width:0}
+  .lb img{max-width:100vw;max-height:calc(100vh - 120px);border-radius:0}
+  .lb-pred,.lb-dalsi{top:auto;bottom:0;transform:none}
+}
