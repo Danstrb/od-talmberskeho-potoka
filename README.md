@@ -1,7 +1,10 @@
-# Od Talmberského potoka – coded website
+# Od Talmberského potoka – website
 
-Hand-written copy of the original Webnode site (www.od-talmberskeho-potoka.cz), rebuilt to look as close to the original as possible, plus the new **Štěňata** page.
+The kennel's website at https://www.od-talmberskeho-potoka.cz – a modern, homely design built from the texts and photos of the original Webnode site, plus the **Štěňata** page.
 Plain HTML + CSS + one small JavaScript file. No build step, no frameworks, nothing to install or update.
+
+The earlier version that copied the original Webnode look one-to-one is kept in git under the tag `puvodni-vzhled`
+(`git checkout puvodni-vzhled` to look at it, or revert to it if ever needed).
 
 The Google Sites version is kept separately and unchanged (frozen) – this project does not touch it.
 
@@ -16,7 +19,7 @@ The Google Sites version is kept separately and unchanged (frozen) – this proj
 | `tym/index.html` | Tým |
 | `kontakt/index.html` | Kontakt (map + form) |
 | `css/site.css` | All styling. Colours and sizes at the top (`:root`). |
-| `js/site.js` | Mobile menu, full-screen photo viewer, gallery columns, contact form sending |
+| `js/site.js` | Mobile menu, full-screen photo viewer, contact form sending, gentle fade-in on scroll |
 | `img/` | Photos as WebP: `NN-m.webp` = thumbnail (max 800 px), `NN.webp` = full size (max 1600 px) |
 | `fonts/` | PT Serif + Open Sans, self-hosted (SIL Open Font License) – no requests to Google Fonts |
 | `tools/foto.sh` | Prepares a new photo in both sizes |
@@ -38,8 +41,7 @@ python3 -m http.server 8000
   ```sh
   tools/foto.sh ~/Downloads/new-photo.jpg img/fotogalerie/57   # needs: brew install webp
   ```
-  Then copy one `<a href=…><img …></a>` line in the gallery, change the file names, and the `width`/`height` (the script output and `webpinfo img/fotogalerie/57-m.webp` show the size).
-  In "row" galleries (`gal-radky`) also update `style="--w:…;--h:…"` to the thumbnail's width and height.
+  Then copy one `<a href=…><img …></a>` line in the gallery (`<div class="gal">`), change the file names, and the `width`/`height` (the script output and `webpinfo img/fotogalerie/57-m.webp` show the size). Also update the "N fotek" count above that gallery.
 - **Colours / sizes:** the variables at the top of `css/site.css`.
 
 ## Contact form
@@ -53,11 +55,9 @@ Fields used: `entry.4353509` (Jméno a příjmení), `entry.1357708617` (E-mail)
 Push to `main` → GitHub Pages serves the folder as-is (Settings → Pages → Deploy from branch `main`, folder `/`).
 All links are relative, so the site works both at `https://<user>.github.io/<repo>/` and later on the own domain (add a `CNAME` file with `www.od-talmberskeho-potoka.cz` and set DNS at the registrar).
 
-## Differences from the original (on purpose)
+## Differences from the original Webnode site
 
-- Added page **Štěňata** (in the menu between O nás and Fotogalerie).
-- Text fixes: 1999 → 1989 (Tým), Denny → Danny, Etreriérově → Exteriérově, lecky → leckdy, ".." → "...", and "tak" added in FAQ item 7.
-- Contact links in the top strip, e-mail and phone numbers are clickable.
-- Own drawings instead of Webnode's library graphics: paw logo, top-strip pattern, contact icons (same style, not copied).
-- Left out Webnode-only parts: cookie bar (the site uses no cookies), "Vytvořeno službou Webnode" footer, the hidden white SEO text on the home page.
-- The original galleries were drawn by Webnode's scripts; they are rebuilt from the saved gallery data (same photos, same order, same layout types: square grid / columns / rows) – exact Webnode spacing could not be verified because the old site is offline.
+- New modern layout, same brown colour, fonts, texts and photos. Header shows the name with "chovná stanice labradorů od \*1989".
+- Added page **Štěňata** (current status, litters, what a puppy leaves with).
+- Contact e-mail is the kennel Gmail (od.talmberskeho.potoka@gmail.com).
+- Text fixes: 1999 → 1989, Denny → Danny, typos; "psi" → "psy" where grammatically needed; no "mezi lidmi" (owner's wish).

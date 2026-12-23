@@ -1,5 +1,5 @@
-/* Od Talmberského potoka – drobné funkce webu:
-   1) menu na mobilu, 2) zvětšení fotek z galerie, 3) odeslání kontaktního formuláře */
+/* Od Talmberského potoka – moderní verze: drobné funkce webu
+   1) menu na mobilu, 2) zvětšení fotek, 3) kontaktní formulář, 4) jemné objevování obsahu */
 (function () {
   "use strict";
 
@@ -12,37 +12,16 @@
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
     });
   }
-
-  /* ---------- Galerie „sloupce“: fotky se řadí zleva doprava do nejkratšího sloupce ---------- */
-  document.querySelectorAll(".gal-sloupce").forEach(function (g) {
-    var links = Array.prototype.slice.call(g.querySelectorAll(":scope > a"));
-    g._poradi = links; // původní pořadí pro prohlížení fotek
-    var current = 0;
-    function layout() {
-      var n = parseInt(getComputedStyle(g).getPropertyValue("--sloupce"), 10) || 4;
-      if (n === current) return;
-      current = n;
-      g.innerHTML = "";
-      g.classList.add("gal-sloupce-js");
-      var cols = [], heights = [];
-      for (var i = 0; i < n; i++) {
-        var c = document.createElement("div");
-        cols.push(c); heights.push(0); g.appendChild(c);
-      }
-      links.forEach(function (a) {
-        var img = a.querySelector("img");
-        var ratio = img.getAttribute("height") / img.getAttribute("width");
-        var k = heights.indexOf(Math.min.apply(null, heights));
-        cols[k].appendChild(a);
-        heights[k] += ratio;
-      });
-    }
-    layout();
-    window.addEventListener("resize", layout);
-  });
+  // hlavička dostane jemný stín, když se stránka posune
+  var hl = document.querySelector(".hlavicka");
+  if (hl) {
+    var onScroll = function () { hl.classList.toggle("posunuto", window.scrollY > 8); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
 
   /* ---------- 2) Zvětšení fotek (lightbox) ---------- */
-  var galleries = document.querySelectorAll(".gal, [data-zvetsit]");
+  var galleries = document.querySelectorAll(".gal, .gal-mozaika, [data-zvetsit]");
   if (galleries.length) {
     var lb = document.createElement("div");
     lb.className = "lb";
@@ -89,7 +68,7 @@
     }
 
     galleries.forEach(function (g) {
-      var links = g._poradi || Array.prototype.slice.call(g.querySelectorAll("a[href$='.webp'],a[href$='.jpg']"));
+      var links = Array.prototype.slice.call(g.querySelectorAll("a[href$='.webp'],a[href$='.jpg']"));
       if (g.matches("a")) links = [g];
       links.forEach(function (a, i) {
         a.addEventListener("click", function (e) { e.preventDefault(); open(links, i); });
@@ -144,9 +123,21 @@
         })
         .catch(function () {
           msg.className = "formular-zprava chyba";
-          msg.textContent = "Zprávu se nepodařilo odeslat. Napište nám prosím na xxxhop@seznam.cz.";
+          msg.textContent = "Zprávu se nepodařilo odeslat. Napište nám prosím na od.talmberskeho.potoka@gmail.com.";
         })
         .then(function () { btn.disabled = false; });
     });
+  }
+
+  /* ---------- 4) Jemné objevování obsahu při posunu ---------- */
+  var reveal = document.querySelectorAll(".objevit");
+  if ("IntersectionObserver" in window && reveal.length) {
+    document.documentElement.classList.add("js");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("videt"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    reveal.forEach(function (el) { io.observe(el); });
   }
 })();
